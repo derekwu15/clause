@@ -1,0 +1,32 @@
+[project]
+name = "contract-offer-copilot-backend"
+version = "0.1.0"
+description = "FastAPI backend for Student Contract & Offer Copilot"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi[all]",
+  "uvicorn[standard]",
+  "sqlalchemy>=2.0",
+  "alembic",
+  "psycopg2-binary",
+  "pydantic>=2.0",
+  "python-dotenv",
+  "redis>=5.0",
+  "rq>=1.15",
+  "boto3",
+  "httpx",
+  "tenacity",
+]
+
+[project.optional-dependencies]
+dev = [
+  "black",
+  "ruff",
+  "mypy",
+  "pytest",
+]
+
+[tool.ruff]
+line-length = 100
+
+

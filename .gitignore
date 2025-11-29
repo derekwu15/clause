@@ -1,0 +1,71 @@
+### macOS
+.DS_Store
+
+### Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+*.egg
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python tooling
+.tox/
+.pytest_cache/
+.hypothesis/
+
+### Node / Next.js / frontend
+node_modules/
+.next/
+.turbo/
+.vercel/
+.swc/
+out/
+.parcel-cache/
+pnpm-lock.yaml
+yarn.lock
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build / coverage
+frontend/.next/
+frontend/out/
+frontend/dist/
+frontend/coverage/
+
+### Environment & secrets
+.env
+.env.*
+*.env.local
+*.env.development.local
+*.env.test.local
+*.env.production.local
+
+### IDE / editor
+.vscode/
+.idea/
+*.iml
+
+### OS / misc
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+
