@@ -17,7 +17,7 @@ DbDep = Annotated[Session, Depends(get_db)]
 @router.post("/upload", response_model=schemas.UploadResponse)
 async def upload_document(
     file: UploadFile = File(...),
-    db: DbDep = Depends(),
+    db: DbDep,
 ):
     """
     POST /upload
@@ -45,7 +45,7 @@ async def upload_document(
 
 
 @router.get("/", response_model=schemas.DocumentListResponse)
-async def list_documents(db: DbDep = Depends()):
+async def list_documents(db: DbDep):
     docs = db.query(models.Document).order_by(models.Document.uploaded_at.desc()).all()
 
     records: list[schemas.DocumentRecord] = []
@@ -80,7 +80,7 @@ async def list_documents(db: DbDep = Depends()):
 
 
 @router.get("/{document_id}", response_model=schemas.DocumentDetailResponse)
-async def get_document(document_id: int, db: DbDep = Depends()):
+async def get_document(document_id: int, db: DbDep):
     doc = (
         db.query(models.Document)
         .filter(models.Document.id == document_id)
@@ -111,7 +111,7 @@ async def get_document(document_id: int, db: DbDep = Depends()):
 
 
 @router.post("/{document_id}/summarize")
-async def trigger_summarize(document_id: int, db: DbDep = Depends()):
+async def trigger_summarize(document_id: int, db: DbDep):
     # TODO: enqueue generate_summary(document_id)
     doc = db.query(models.Document).filter(models.Document.id == document_id).one_or_none()
     if not doc:
@@ -124,7 +124,7 @@ async def trigger_summarize(document_id: int, db: DbDep = Depends()):
 async def chat_with_document(
     document_id: int,
     payload: schemas.ChatRequest,
-    db: DbDep = Depends(),
+    db: DbDep,
 ):
     # NOTE: this currently returns a mocked answer; wire RAG later.
     if not db.query(models.Document).filter(models.Document.id == document_id).first():
@@ -150,7 +150,7 @@ async def chat_with_document(
 async def generate_email_draft(
     document_id: int,
     payload: schemas.EmailDraftRequest,
-    db: DbDep = Depends(),
+    db: DbDep,
 ):
     doc = db.query(models.Document).filter(models.Document.id == document_id).one_or_none()
     if not doc:

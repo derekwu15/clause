@@ -10,6 +10,7 @@ dependencies = [
   "alembic",
   "psycopg2-binary",
   "pydantic>=2.0",
+  "pydantic-settings>=2.0",
   "python-dotenv",
   "redis>=5.0",
   "rq>=1.15",
